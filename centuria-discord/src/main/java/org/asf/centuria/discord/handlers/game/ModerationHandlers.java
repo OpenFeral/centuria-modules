@@ -238,8 +238,8 @@ public class ModerationHandlers implements IEventReceiver {
 				msg.addEmbed(embed.build());
 
 				// Send response
-				DiscordBotModule.getGatewayClient().getUserById(Snowflake.of(userID)).block().getPrivateChannel().block()
-						.createMessage(msg.build()).subscribe();
+				DiscordBotModule.getGatewayClient().getUserById(Snowflake.of(userID)).block().getPrivateChannel()
+						.block().createMessage(msg.build()).subscribe();
 			} catch (Exception e) {
 			}
 		}
@@ -308,15 +308,13 @@ public class ModerationHandlers implements IEventReceiver {
 
 				// Appeal button (if permanent)
 				if (ev.isPermanent() && !ev.getAccount().getSaveSharedInventory().containsItem("appeallock")) {
-					msg.addComponent(ActionRow.of(
-							Button.danger("appeal/" + userID + "/" + ev.getAccount().getAccountID(),
-									"Appeal for pardon"),
-							Button.success("downloadsingleplayerlauncher", "Download singleplayer launcher")));
+					msg.addComponent(ActionRow.of(Button
+							.danger("appeal/" + userID + "/" + ev.getAccount().getAccountID(), "Appeal for pardon")));
 				}
 
 				// Send response
-				DiscordBotModule.getGatewayClient().getUserById(Snowflake.of(userID)).block().getPrivateChannel().block()
-						.createMessage(msg.build()).subscribe();
+				DiscordBotModule.getGatewayClient().getUserById(Snowflake.of(userID)).block().getPrivateChannel()
+						.block().createMessage(msg.build()).subscribe();
 			} catch (Exception e) {
 			}
 		}
@@ -358,8 +356,8 @@ public class ModerationHandlers implements IEventReceiver {
 				msg.addEmbed(embed.build());
 
 				// Send response
-				DiscordBotModule.getGatewayClient().getUserById(Snowflake.of(userID)).block().getPrivateChannel().block()
-						.createMessage(msg.build()).subscribe();
+				DiscordBotModule.getGatewayClient().getUserById(Snowflake.of(userID)).block().getPrivateChannel()
+						.block().createMessage(msg.build()).subscribe();
 			} catch (Exception e) {
 			}
 		}
@@ -405,8 +403,8 @@ public class ModerationHandlers implements IEventReceiver {
 				msg.addEmbed(embed.build());
 
 				// Send response
-				DiscordBotModule.getGatewayClient().getUserById(Snowflake.of(userID)).block().getPrivateChannel().block()
-						.createMessage(msg.build()).subscribe();
+				DiscordBotModule.getGatewayClient().getUserById(Snowflake.of(userID)).block().getPrivateChannel()
+						.block().createMessage(msg.build()).subscribe();
 			} catch (Exception e) {
 			}
 		}
@@ -444,8 +442,8 @@ public class ModerationHandlers implements IEventReceiver {
 				msg.addEmbed(embed.build());
 
 				// Send response
-				DiscordBotModule.getGatewayClient().getUserById(Snowflake.of(userID)).block().getPrivateChannel().block()
-						.createMessage(msg.build()).subscribe();
+				DiscordBotModule.getGatewayClient().getUserById(Snowflake.of(userID)).block().getPrivateChannel()
+						.block().createMessage(msg.build()).subscribe();
 			} catch (Exception e) {
 			}
 		}
