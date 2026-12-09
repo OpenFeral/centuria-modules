@@ -2,6 +2,8 @@ package org.asf.centuria.discord.handlers.discord.interactions.forms;
 
 import java.io.ByteArrayInputStream;
 import java.io.UnsupportedEncodingException;
+import java.util.ArrayList;
+import java.util.Optional;
 
 import org.asf.centuria.accounts.CenturiaAccount;
 import org.asf.centuria.discord.DiscordBotModule;
@@ -15,8 +17,10 @@ import discord4j.core.GatewayDiscordClient;
 import discord4j.core.event.domain.interaction.ModalSubmitInteractionEvent;
 import discord4j.core.object.component.ActionRow;
 import discord4j.core.object.component.Button;
+import discord4j.core.object.component.TopLevelMessageComponent;
 import discord4j.core.object.entity.Guild;
 import discord4j.core.spec.MessageCreateSpec;
+import discord4j.discordjson.possible.Possible;
 import reactor.core.publisher.Mono;
 
 public class AppealHandler {
@@ -110,9 +114,7 @@ public class AppealHandler {
 
 		// Reset and acknowledge
 		event.getMessage().get().edit()
-				.withComponents(
-						ActionRow.of(Button.success("downloadsingleplayerlauncher", "Download singleplayer launcher")))
-				.subscribe();
+				.withComponents(Possible.of(Optional.of(new ArrayList<TopLevelMessageComponent>()))).subscribe();
 		return event.deferEdit();
 	}
 }
