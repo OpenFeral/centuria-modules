@@ -37,7 +37,8 @@ public class UpdateDisplayNameHandler {
 			return Mono.empty();
 
 		// Verify name validity
-		if (!newName.matches("^[0-9A-Za-z\\-_. ]+") || newName.length() > 16 || newName.length() < 2) {
+		if (!newName.matches("^[0-9A-Za-z\\-_. ]+") || newName.length() > 16 || newName.length() < 2
+				|| newName.contains("..")) {
 			// Reply with error
 			return event.reply("Invalid display name.");
 		}

@@ -71,13 +71,15 @@ public class RegistrationHandler {
 
 		// Verify login name validity
 		if (!accountName.matches("^[A-Za-z0-9@._#]+$") || accountName.contains(".cred")
-				|| !accountName.matches(".*[A-Za-z0-9]+.*") || accountName.isBlank() || accountName.length() > 320) {
+				|| !accountName.matches(".*[A-Za-z0-9]+.*") || accountName.isBlank() || accountName.length() > 320
+				|| accountName.contains("..")) {
 			// Reply with error
 			return event.reply("Invalid login name.").withEphemeral(true);
 		}
 
 		// Verify name validity
-		if (!displayName.matches("^[0-9A-Za-z\\-_. ]+") || displayName.length() > 16 || displayName.length() < 2) {
+		if (!displayName.matches("^[0-9A-Za-z\\-_. ]+") || displayName.length() > 16 || displayName.length() < 2
+				|| displayName.contains("..")) {
 			// Reply with error
 			return event.reply("Invalid display name.").withEphemeral(true);
 		}
