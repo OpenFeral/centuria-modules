@@ -58,7 +58,7 @@ jar {
 dependencies {
 	testImplementation group: 'junit', name: 'junit', version: '4.13.2'
 
-	implementation name: "Centuria"
+	implementation name: "centuria"
 	implementation name: "connective-http"
 	
 	implementation group: 'com.google.code.gson', name: 'gson', version: '2.9.0'
@@ -117,7 +117,7 @@ task moduledata () {
 				continue;
 				
 		    String outFileNm = arti.name + (arti.getClassifier() != null && !arti.getClassifier().isEmpty() ? "-" + arti.getClassifier() : "")
-		    if (outFileNm.equals("Centuria") || new File("emulibs", outFileNm + ".jar").exists())
+		    if (outFileNm.equals("centuria") || new File("emulibs", outFileNm + ".jar").exists())
 		    	continue;
 			copy {			    
 				from arti.file

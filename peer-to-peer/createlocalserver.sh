@@ -25,13 +25,12 @@ function exitmeth() {
 function execute() {
     chmod +x gradlew
     mkdir deps
-    git clone https://github.com/SkySwimmer/connective-http deps/connective-http
-    ./gradlew installation || return $?
+    ./polytool restore build artifacts || return $?
     if [ ! -d "$dir/server" ]; then
         mkdir "$dir/server"
     fi
-    cp -rf "build/Installations/." "$dir/server"
-    cp "build/Installations/Centuria.jar" "$dir/server/libs"
+    cp -rf "build/artifacts/base-centuria-server/." "$dir/server"
+    cp "build/artifacts/base-centuria-server/centuria.jar" "$dir/server/libs"
 
     if [ ! -d "$dir/libraries" ]; then
         mkdir "$dir/libraries"
